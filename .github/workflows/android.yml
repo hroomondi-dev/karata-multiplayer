@@ -21,8 +21,6 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - uses: android-actions/setup-android@v3
-
       - run: npm ci
 
       - name: Point the app at the hosted server
