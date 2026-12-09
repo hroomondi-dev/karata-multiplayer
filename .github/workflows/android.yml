@@ -29,16 +29,20 @@ jobs:
         env:
           KARATA_SERVER_URL: ${{ vars.KARATA_SERVER_URL }}
         run: |
-          test -n "$KARATA_SERVER_URL" || { echo "Set the repository variable KARATA_SERVER_URL first"; exit 1; }
-          sed -i "s#var SERVER_URL = '';#var SERVER_URL = '${KARATA_SERVER_URL%/}';#" public/config.js
+          if [ -n "$KARATA_SERVER_URL" ]; then
+            sed -i "s#var SERVER_URL = '[^']*';#var SERVER_URL = '${KARATA_SERVER_URL%/}';#" public/config.js
+          fi
           grep SERVER_URL public/config.js | head -1
 
       - run: npx cap sync android
 
       - name: Decode upload key
         env:
+          HAS_KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-        run: echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+        run: |
+          test "$HAS_KEY" = "true" || { echo "Add the ANDROID_KEYSTORE_* secrets first (see README)"; exit 1; }
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
 
       - name: Build signed bundle
         working-directory: android

@@ -43,7 +43,7 @@ Builds run on GitHub, not on your computer. The **Android app bundle** workflow 
 
 | Name | Kind | Value |
 |---|---|---|
-| `KARATA_SERVER_URL` | Variable | The Railway URL, e.g. `https://karata-production.up.railway.app` |
+| `KARATA_SERVER_URL` | Variable (optional) | Overrides the server URL in `public/config.js` (`https://karata-server-production.up.railway.app`) |
 | `ANDROID_KEYSTORE_BASE64` | Secret | The upload key file, base64-encoded |
 | `ANDROID_KEYSTORE_PASSWORD` | Secret | Keystore password |
 | `ANDROID_KEY_ALIAS` | Secret | `karata-upload` |
