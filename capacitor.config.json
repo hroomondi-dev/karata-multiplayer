@@ -1,0 +1,10 @@
+{
+  "appId": "com.karatagame.app",
+  "appName": "Karata",
+  "webDir": "public",
+  "android": { "backgroundColor": "#20150e" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 1200, "backgroundColor": "#20150e", "showSpinner": false },
+    "StatusBar": { "backgroundColor": "#20150e", "style": "DARK", "overlaysWebView": false }
+  }
+}

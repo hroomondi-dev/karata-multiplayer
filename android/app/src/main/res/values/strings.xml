@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Karata</string>
+    <string name="title_activity_main">Karata</string>
+    <string name="package_name">com.karatagame.app</string>
+    <string name="custom_url_scheme">com.karatagame.app</string>
+</resources>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#20150e">
+<title>Karata</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><h1>Kara<span>ta</span></h1><small id="sub">Online</small></div>
+    <div class="tools">
+      <span class="conn" id="conn" hidden>Reconnecting…</span>
+      <button class="ghost" id="leaveBtn" type="button" hidden>Leave table</button>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <section class="screen home" id="home" hidden>
+    <div class="panel hero">
+      <h2>Play Karata with friends</h2>
+      <p class="muted">Start a table and share the 4-letter code, or jump into a quick match with other players.</p>
+      <div class="field">
+        <label for="nameIn">Your name</label>
+        <input id="nameIn" maxlength="16" autocomplete="nickname" placeholder="e.g. Otieno">
+      </div>
+      <div class="homeacts">
+        <button class="btn primary" id="createBtn" type="button">Start a table</button>
+        <button class="btn line" id="quickBtn" type="button">Quick match</button>
+      </div>
+      <form class="joinrow" id="joinForm">
+        <div class="field grow">
+          <label for="codeIn">Have a code?</label>
+          <input id="codeIn" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="ABCD">
+        </div>
+        <button class="btn line" type="submit">Join</button>
+      </form>
+      <div class="toast err" id="homeErr" aria-live="assertive"></div>
+    </div>
+  </section>
+
+  <!-- LOBBY -->
+  <section class="screen lobby" id="lobby" hidden>
+    <div class="panel">
+      <div class="codebox">
+        <div>
+          <div class="lbl" id="lobbyKind">Table code</div>
+          <div class="code" id="codeOut">····</div>
+        </div>
+        <button class="btn line" id="shareBtn" type="button">Share invite</button>
+      </div>
+      <p class="muted" id="lobbyHint"></p>
+      <ul class="seatlist" id="seatList"></ul>
+      <div class="hostonly" id="hostTools">
+        <div class="field"><span class="lbl">Add a bot</span><div class="seg">
+          <button class="chipbtn" data-bot="beginner" type="button">+ Novice</button>
+          <button class="chipbtn" data-bot="intermediate" type="button">+ Regular</button>
+          <button class="chipbtn" data-bot="advanced" type="button">+ Expert</button>
+        </div></div>
+        <div class="field"><span class="lbl">Cards dealt</span><div class="seg" id="segDeal"></div></div>
+        <div class="field"><span class="lbl">Turn timer</span><div class="seg" id="segTimer"></div></div>
+        <button class="btn primary big" id="startBtn" type="button">Deal</button>
+      </div>
+      <div class="toast err" id="lobbyErr" aria-live="assertive"></div>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <main class="screen table" id="table" aria-label="Card table" hidden>
+    <section class="seats" id="seats" aria-label="Other players"></section>
+    <section class="centre">
+      <div class="piles">
+        <div class="pile">
+          <button class="deck" id="deckBtn" type="button" aria-label="Draw from deck"></button>
+          <span class="lab" id="deckLab"></span>
+        </div>
+        <div class="pile">
+          <div class="disc" id="disc"></div>
+          <span class="lab">Top card</span>
+        </div>
+      </div>
+      <div class="status">
+        <div class="turnline" id="turnline" aria-live="polite"></div>
+        <div class="chips" id="chips"></div>
+        <div class="timer" id="timer" hidden><i></i></div>
+      </div>
+    </section>
+    <section class="dock" aria-label="Your hand">
+      <div class="dockhead"><h2 id="handTitle">Your hand</h2><span class="hint" id="hint"></span></div>
+      <div class="hand" id="hand"></div>
+      <div class="toast" id="toast" aria-live="assertive"></div>
+      <div class="actions">
+        <button class="btn primary" id="playBtn" type="button">Play</button>
+        <button class="btn cardy" id="cardyBtn" type="button" aria-pressed="false">Cardy!</button>
+        <button class="btn line" id="passBtn" type="button">Draw 1</button>
+        <button class="btn line" id="clearBtn" type="button">Clear</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="below" id="below" hidden>
+    <section class="panel"><h3>Table talk</h3><ul class="log" id="log"></ul></section>
+    <section class="panel">
+      <h3>Card powers</h3>
+      <div class="tw"><table class="rules"><tbody>
+        <tr><td>A</td><td>Ace</td><td>Plays on anything. Blocks a pending pick, or asks for a suit.</td></tr>
+        <tr><td>K</td><td>Kick back</td><td>Reverses the direction of play.</td></tr>
+        <tr><td>Q · 8</td><td>Question</td><td>Answer it in the same turn with a card of that suit or rank, or pick 1.</td></tr>
+        <tr><td>J</td><td>Jump</td><td>Skips the next player. They can pass it on with a Jack.</td></tr>
+        <tr><td>3</td><td>Pick three</td><td>Next player picks 3 unless they stack a 2 or 3 or block with an Ace.</td></tr>
+        <tr><td>2</td><td>Pick two</td><td>Next player picks 2. Stacks with 2s and 3s.</td></tr>
+        <tr><td>4 5 6 7 9 10</td><td>Finishers</td><td>The only cards you can go out on.</td></tr>
+      </tbody></table></div>
+    </section>
+  </div>
+</div>
+
+<div class="scrim" id="suitModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="suitTitle">
+    <h2 id="suitTitle">Your Ace asks for…</h2>
+    <p>The next player must play this suit or another Ace.</p>
+    <div class="suits" id="suitBtns"></div>
+    <div class="mrow"><button class="btn line" id="suitCancel" type="button">Back</button></div>
+  </div>
+</div>
+
+<div class="scrim" id="winModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+    <h2 id="winTitle"></h2>
+    <p class="winner" id="winText"></p>
+    <div class="mrow">
+      <button class="btn line" id="winLeave" type="button">Leave</button>
+      <button class="btn line" id="winLobby" type="button">Back to table</button>
+      <button class="btn primary" id="winAgain" type="button">Deal again</button>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="socket.io.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
