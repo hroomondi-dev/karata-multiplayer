@@ -39,15 +39,7 @@ The service must allow WebSockets (all three do by default). Run **one** instanc
 
 The `android/` folder is a Capacitor project that packages `public/` as a native app. The app loads the game screen from its own files and connects to the hosted server.
 
-Builds run on GitHub, not on your computer. The **Android app bundle** workflow (Actions tab, then "Run workflow") produces a signed `.aab` for the Play Console and an `.apk` you can install on a phone to test. Before the first run, set these in the repository's Settings > Secrets and variables > Actions:
-
-| Name | Kind | Value |
-|---|---|---|
-| `KARATA_SERVER_URL` | Variable (optional) | Overrides the server URL in `public/config.js` (`https://karata-server-production.up.railway.app`) |
-| `ANDROID_KEYSTORE_BASE64` | Secret | The upload key file, base64-encoded |
-| `ANDROID_KEYSTORE_PASSWORD` | Secret | Keystore password |
-| `ANDROID_KEY_ALIAS` | Secret | `karata-upload` |
-| `ANDROID_KEY_PASSWORD` | Secret | Same as the keystore password |
+Builds run on GitHub, not on your computer. The **Android app bundle** workflow (Actions tab, then "Run workflow") produces a signed `.aab` for the Play Console and an `.apk` you can install on a phone to test. Before the first run, add one secret in the repository's Settings > Secrets and variables > Actions: `ANDROID_KEY_PASSWORD`, the upload key password. The upload key itself is stored encrypted in `android/signing/upload.jks.enc` and the workflow unlocks it with that password. Optionally set the variable `KARATA_SERVER_URL` to point the app at a different server.
 
 The app ID is `com.karatagame.app` in `capacitor.config.json` and `android/app/build.gradle`. It can't be changed after the first upload to Play, so change it before then if you want your company's domain in it.
 
